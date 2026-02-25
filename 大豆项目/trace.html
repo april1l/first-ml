@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大豆产地溯源系统 - 产地溯源</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- 在</head>前添加样式 -->
+    <style>
+        /* 新增知识点样式 */
+        .knowledge-panel {
+            position: absolute;
+            top: 150px;
+            width: 280px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        .knowledge-panel.left {
+            top: 100px;
+            left: 200px;
+        }
+        .knowledge-panel.right {
+            top: 100px;
+            left: 1120px;
+        }
+        .knowledge-title {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        .knowledge-content {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        @media (max-width: 1200px) {
+            .knowledge-panel {
+                display: none;
+            }
+        }
+    </style>
+
+    <style>
+        .page-container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+
+        .trace-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            border-radius: 3px;
+        }
+
+        .trace-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .input-group input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+            background: white;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            color: #94a3b8;
+            transition: color 0.3s ease;
+        }
+
+        .input-group input:focus + i {
+            color: #3498db;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .trace-button {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .trace-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34, 197, 94, 0.2);
+        }
+
+        .advanced-button {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .advanced-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        #result {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+
+        #result h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 20px;
+        }
+
+        #result h4 {
+            color: #34495e;
+            margin: 20px 0 15px 0;
+            font-size: 18px;
+        }
+
+        .probability-bar {
+            height: 12px;
+            background: linear-gradient(to right, #4ade80, #22c55e);
+            border-radius: 6px;
+            transition: width 0.8s ease-in-out;
+        }
+
+        .probability-container {
+            background-color: #f1f5f9;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        .info-text {
+            text-align: center;
+            color: #64748b;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                margin-top: 80px;
+            }
+
+            .trace-form {
+                padding: 20px;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .trace-button, .advanced-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="register.html" class="nav-register-btn">
+                    <i class="fas fa-user-plus"></i> 注册新用户
+                </a>
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    大豆产地溯源系统
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="news.html"><i class="fas fa-newspaper"></i> 新闻资讯</a></li>
+                <li><a href="trace.html" class="active"><i class="fas fa-map-marker-alt"></i> 产地溯源</a></li>
+                <li><a href="policy.html"><i class="fas fa-gavel"></i> 政策法规</a></li>
+                <li><a href="notice.html"><i class="fas fa-bullhorn"></i> 通知公告</a></li>
+                <li>
+                    <a href="login.html" class="nav-logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> 退出登录
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="trace-section">
+            <h2 class="section-title">大豆产地溯源分析</h2>
+            
+            <form id="trace-form" class="trace-form">
+                <div class="input-group">
+                    <label for="protein">蛋白质含量 (%):</label>
+                    <input type="number" id="protein" name="protein" step="0.1" min="0" max="100" required>
+                    <i class="fas fa-percentage"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="fat">脂肪含量 (%):</label>
+                    <input type="number" id="fat" name="fat" step="0.1" min="0" max="100" required>
+                    <i class="fas fa-percentage"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="water">水分含量 (%):</label>
+                    <input type="number" id="water" name="water" step="0.1" min="0" max="100" required>
+                    <i class="fas fa-percentage"></i>
+                </div>
+
+                <div class="button-container">
+                    <button type="submit" class="trace-button">
+                        <i class="fas fa-search-location"></i> 开始溯源
+                    </button>
+                    <a href="bean.html" class="advanced-button">
+                        <i class="fas fa-chart-bar"></i> 高级分析
+                    </a>
+                </div>
+            </form>
+
+            <p class="info-text">
+                请输入大豆样品的营养成分数据，系统将基于机器学习模型分析预测其可能的产地来源。
+                <br>所有数值请输入百分比形式，范围在0-100之间。
+            </p>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+    document.getElementById('trace-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        const protein = document.getElementById('protein').value;
+        const fat = document.getElementById('fat').value;
+        const water = document.getElementById('water').value;
+        
+        fetch('/predict', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                "蛋白质": parseFloat(protein), 
+                "脂肪": parseFloat(fat), 
+                "水分": parseFloat(water) 
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                document.getElementById('result').textContent = `错误: ${data.error}`;
+                document.getElementById('result').style.display = 'block';
+            } else {
+                const prediction = data.prediction;
+                const probabilities = data.probabilities;
+                
+                let resultHTML = `
+                    <h3><i class="fas fa-map-marker-alt"></i> 预测产地: ${prediction}</h3>
+                    <h4><i class="fas fa-chart-pie"></i> 各产地可能性分析</h4>
+                `;
+                
+                for (const [location, probability] of Object.entries(probabilities)) {
+                    const probabilityPercent = (probability * 100).toFixed(2);
+                    resultHTML += `
+                        <div>
+                            <div class="probability-label">
+                                <span>${location}</span>
+                                <span>${probabilityPercent}%</span>
+                            </div>
+                            <div class="probability-container">
+                                <div class="probability-bar" style="width: ${probabilityPercent}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('result').innerHTML = resultHTML;
+                document.getElementById('result').style.display = 'block';
+                
+                // 平滑滚动到结果区域
+                document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+            }
+        })
+        .catch(error => {
+            console.error('溯源错误:', error);
+            document.getElementById('result').innerHTML = `
+                <div style="color: #ef4444; text-align: center;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    溯源请求失败，请稍后重试
+                </div>
+            `;
+            document.getElementById('result').style.display = 'block';
+        });
+    });
+    </script>
+
+    <!-- 在<body>标签内添加 -->
+    <!-- 在原有知识面板样式中修改 -->
+    <style>
+        .knowledge-panel {
+            width: 380px;
+            background: linear-gradient(152deg, #f8fafc 0%, #ffffff 100%); /* 与表单背景同步 */
+            border: 1px solid #e0e7ff; /* 统一边框颜色 */
+            box-shadow: 0 12px 32px -8px rgba(30, 58, 138, 0.08); /* 与导航栏阴影匹配 */
+        }
+    
+        .knowledge-title {
+            color: #1e40af; /* 与导航栏激活状态同色 */
+            font-size: 19px; /* 介于主标题(h2)和子标题(h3)之间 */
+            border-bottom: 2px solid #bfdbfe; /* 与表单下划线统一 */
+        }
+    
+        .knowledge-content {
+            font-size: 15px; /* 与info-text内容同步 */
+            color: #475569; /* 与主文本颜色统一 */
+        }
+    
+        .knowledge-content strong {
+            color: #3b82f6; /* 与交互按钮蓝色系匹配 */
+            font-weight: 600; /* 介于标题与正文之间 */
+        }
+    
+        .knowledge-content li::before {
+            color: #4ade80; /* 与成功按钮渐变色统一 */
+        }
+    
+        /* 新增与表单对齐的间距 */
+        .knowledge-content ul {
+            margin: 12px 0 18px;
+        }
+    
+        .geo-code {
+            background: #f1f5f9; /* 与输入框背景色一致 */
+            border: 1px solid #e2e8f0; /* 与输入框边框统一 */
+        }
+    
+        @media (max-width: 1280px) {
+            .knowledge-panel {
+                display: none; /* 与主内容响应式断点同步 */
+            }
+        }
+    </style>
+    
+    <!-- 内容结构调整（保持原有DOM结构） -->
+    <div class="knowledge-panel left">
+        <h3 class="knowledge-title">
+            <i class="fas fa-seedling"></i>
+            东北大豆黄金履历
+        </h3>
+        <div class="knowledge-content">
+            <strong>黑土地特征</strong>
+            <ul>
+                <li>全球三大黑土带之一</li>
+                <li>1厘米/400年形成周期</li>
+                <li>有机质含量 3-5%</li>
+                <li>平均厚度 30-100cm</li>
+            </ul>
+
+            <strong>科研验证</strong>
+            <ul>
+                <li>蛋白质含量 +2-3%</li>
+                <li>氨基酸合成效率 +15%</li>
+                <li>化肥用量减少 30%</li>
+            </ul>
+        </div>
+    </div>
+    
+    <style>
+        .knowledge-panel.right {
+            width: 420px;  /* 从500px调整为420px */
+            right: 30px;  /* 优化右侧间距 */
+        }
+    
+        /* 新增地标编号样式 */
+        .geo-code {
+            color: #3b82f6;
+            font-weight: 500;
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+    </style>
+
+    <!-- 右侧知识面板 -->
+    <div class="knowledge-panel right">
+        <h3 class="knowledge-title">
+            <i class="fas fa-map-marker-alt"></i>
+            地理标志标准
+        </h3>
+        <div class="knowledge-content">
+            <strong>吉林大豆标准</strong>
+            <ul>
+                <li>蛋白质 ≥38% <span style="color: #64748b">(普通大豆35%)</span></li>
+                <li>脂肪 ≥20% <span style="color: #64748b">(榨油种≥22%)</span></li>
+                <li>农药残留 ≤0.01mg/kg <span style="color: #64748b">(国标≤0.1)</span></li>
+                <li>百粒重 ≥20克</li>
+                <li>无虫蛀霉变</li>
+            </ul>
+
+            <strong>核心产区</strong>
+            <ul>
+                <li>13个地理标志县</li>
+                <li>2000万亩认证产区</li>
+                <li>地块追溯系统示例：
+                    <div class="geo-code">JLSL-BQ-202503</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

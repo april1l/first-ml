@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大豆产地溯源系统 - 首页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="register.html" class="nav-register-btn">
+                    <i class="fas fa-user-plus"></i> 注册新用户
+                </a>
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    大豆产地溯源系统
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="news.html"><i class="fas fa-newspaper"></i> 新闻资讯</a></li>
+                <li><a href="trace.html"><i class="fas fa-map-marker-alt"></i> 产地溯源</a></li>
+                <li><a href="policy.html"><i class="fas fa-gavel"></i> 政策法规</a></li>
+                <li><a href="notice.html"><i class="fas fa-bullhorn"></i> 通知公告</a></li>
+                <li><a href="admin.html" class="fas fa-bullhorn"><i class="fas fa-user-shield"></i> 管理后台</a></li>
+                <li>
+                    <a href="javascript:void(0)" class="nav-logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> 退出登录
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="slider-container">
+        <div class="slider" id="imageSlider">
+            <div class="slide">
+                <img src="images/1.jpg" alt="大豆图片1">
+                <div class="slide-caption">
+                    <a href="industry.html" class="btn btn-primary industry-btn">了解更多</a>
+                    <h2>优质大豆企业</h2>
+                    <p>中国大豆生产企业的最新动态</p>
+                    
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/2.jpg" alt="大豆图片2">
+                <div class="slide-caption">
+                    <h2>品质溯源</h2>
+                    <p>保障每一粒大豆的品质</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/3.jpg" alt="大豆图片3">
+                <div class="slide-caption">
+                    <h2>科技农业</h2>
+                    <p>用科技改变传统农业</p>
+                </div>
+            </div>
+        </div>
+        <div class="slider-buttons">
+            <button class="prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="slider-dots"></div>
+    </div>
+
+    <main class="main-content">
+        <section class="about">
+            <h2>关于我们</h2>
+            <p>
+                我们是一个致力于提供中国大豆产地溯源服务的组织。
+                我们的目标是为消费者提供准确、透明的大豆溯源信息，
+                帮助他们了解大豆的来源、加工过程和质量保证。
+            </p>
+        </section>
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-search"></i>
+                <a href="infor.html">
+                    <h3>历史底蕴</h3>
+                    <p>追溯历史悠久的大豆产地</p>
+                </a>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-certificate"></i>
+                <a href="infor.html">
+                    <h3>环境优势</h3>
+                    <p>适应东北独特的自然条件</p>
+                </a>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-sync-alt" href="infor.html"></i>
+                <a href="infor.html">
+                    <h3>品种优势</h3>
+                    <p>选择本地优质的大豆品种</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 管理员专用功能，初始为隐藏 -->
+    <div class="admin-only" style="display: none;">
+        <div class="card mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4>管理员控制面板</h4>
+            </div>
+            <div class="card-body">
+                <h5>欢迎，超级管理员！</h5>
+                <p>在这里您可以管理系统的各项功能。</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">用户管理</h5>
+                                <p class="card-text">管理系统用户、权限设置</p>
+                                <a href="#" class="btn btn-outline-primary">进入管理</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">溯源记录管理</h5>
+                                <p class="card-text">查看、编辑溯源数据</p>
+                                <a href="#" class="btn btn-outline-primary">进入管理</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">系统设置</h5>
+                                <p class="card-text">配置系统参数、备份数据</p>
+                                <a href="#" class="btn btn-outline-primary">进入设置</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="js/slider.js"></script>
+<script src="js/auth.js"></script>
+<script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+        checkLoginStatus();
+    });
+</script>
+</html> 

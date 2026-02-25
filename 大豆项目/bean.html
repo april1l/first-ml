@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>大豆产地溯源系统 - 高级分析</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .page-container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+
+        .analysis-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            border-radius: 3px;
+        }
+
+        .analysis-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+            background: white;
+        }
+
+        .form-group i {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            color: #94a3b8;
+            transition: color 0.3s ease;
+        }
+
+        .form-group input:focus + i {
+            color: #3498db;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .result {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+
+        .result h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 20px;
+        }
+
+        .prediction-main {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .probability-bar {
+            height: 12px;
+            background: linear-gradient(to right, #4ade80, #22c55e);
+            border-radius: 6px;
+            transition: width 0.8s ease-in-out;
+        }
+
+        .probability-container {
+            background-color: #f1f5f9;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        .error {
+            color: #ef4444;
+            text-align: center;
+            padding: 15px;
+            background: #fef2f2;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 500px;
+            display: none;
+        }
+
+        .info-text {
+            text-align: center;
+            color: #64748b;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .feature-importance {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .feature-importance h3 {
+            color: #34495e;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-name {
+            flex: 1;
+            color: #4b5563;
+        }
+
+        .feature-value {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                margin-top: 80px;
+            }
+
+            .analysis-form {
+                padding: 20px;
+            }
+
+            .prediction-main {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="register.html" class="nav-register-btn">
+                    <i class="fas fa-user-plus"></i> 注册新用户
+                </a>
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    大豆产地溯源系统
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="news.html"><i class="fas fa-newspaper"></i> 新闻资讯</a></li>
+                <li><a href="trace.html"><i class="fas fa-map-marker-alt"></i> 产地溯源</a></li>
+                <li><a href="policy.html"><i class="fas fa-gavel"></i> 政策法规</a></li>
+                <li><a href="notice.html"><i class="fas fa-bullhorn"></i> 通知公告</a></li>
+                <li>
+                    <a href="login.html" class="nav-logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> 退出登录
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="analysis-section">
+            <h2 class="section-title">高级产地分析</h2>
+            
+            <form id="predict-form" class="analysis-form">
+                <div class="form-group">
+                    <label for="water">水分含量 (%):</label>
+                    <input type="number" id="water" name="water" min="0" max="100" step="0.1" required>
+                    <i class="fas fa-percentage"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="protein">蛋白质含量 (%):</label>
+                    <input type="number" id="protein" name="protein" min="0" max="100" step="0.1" required>
+                    <i class="fas fa-percentage"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fat">脂肪含量 (%):</label>
+                    <input type="number" id="fat" name="fat" min="0" max="100" step="0.1" required>
+                    <i class="fas fa-percentage"></i>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-chart-line"></i> 开始分析
+                </button>
+            </form>
+
+            <p class="info-text">
+                请输入大豆样品的营养成分数据，系统将基于机器学习模型进行深度分析，预测其可能的产地来源。
+                <br>所有数值请输入百分比形式，范围在0-100之间。
+            </p>
+        </div>
+
+        <div class="error" id="error"></div>
+        <div class="result" id="result">
+            <h2><i class="fas fa-chart-pie"></i> 分析结果</h2>
+            <div class="prediction-main" id="prediction-main"></div>
+            
+            <h3><i class="fas fa-chart-bar"></i> 各产地可能性分析</h3>
+            <div id="probabilities"></div>
+
+            <!-- <div class="feature-importance">
+                <h3><i class="fas fa-weight"></i> 特征重要性分析</h3>
+                <div class="feature-list" id="feature-importance"></div>
+            </div> -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const predictForm = document.getElementById('predict-form');
+            predictForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const water = document.getElementById('water').value;
+                const protein = document.getElementById('protein').value;
+                const fat = document.getElementById('fat').value;
+                
+                const data = {
+                    '水分': parseFloat(water),
+                    '蛋白质': parseFloat(protein),
+                    '脂肪': parseFloat(fat)
+                };
+                
+                predict(data);
+            });
+            
+            function predict(data) {
+                fetch('/predict', {  // 修改请求地址
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json; charset=utf-8'
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('error').style.display = 'none';
+                    const resultDiv = document.getElementById('result');
+                    
+                    if (data.error) {
+                        document.getElementById('error').innerHTML = `
+                            <i class="fas fa-exclamation-circle"></i>
+                            ${data.error}
+                        `;
+                        document.getElementById('error').style.display = 'block';
+                        resultDiv.style.display = 'none';
+                    } else {
+                        // 显示主要预测结果
+                        const predictionMain = document.getElementById('prediction-main');
+                        predictionMain.innerHTML = `
+                            <i class="fas fa-map-marker-alt"></i>
+                            预测产地: ${data.prediction}
+                        `;
+                        
+                        // 显示概率分布
+                        const probabilitiesDiv = document.getElementById('probabilities');
+                        probabilitiesDiv.innerHTML = '';
+                        
+                        for (const [location, probability] of Object.entries(data.probabilities)) {
+                            const probabilityPercent = (probability * 100).toFixed(2);
+                            
+                            const probabilityItem = document.createElement('div');
+                            probabilityItem.className = 'result-item';
+                            
+                            const probabilityLabel = document.createElement('div');
+                            probabilityLabel.className = 'probability-label';
+                            
+                            const locationSpan = document.createElement('span');
+                            locationSpan.textContent = location;
+                            
+                            const percentSpan = document.createElement('span');
+                            percentSpan.textContent = `${probabilityPercent}%`;
+                            
+                            probabilityLabel.appendChild(locationSpan);
+                            probabilityLabel.appendChild(percentSpan);
+                            
+                            const probabilityContainer = document.createElement('div');
+                            probabilityContainer.className = 'probability-container';
+                            
+                            const probabilityBar = document.createElement('div');
+                            probabilityBar.className = 'probability-bar';
+                            probabilityBar.style.width = `${probabilityPercent}%`;
+                            
+                            probabilityContainer.appendChild(probabilityBar);
+                            
+                            probabilityItem.appendChild(probabilityLabel);
+                            probabilityItem.appendChild(probabilityContainer);
+                            
+                            probabilitiesDiv.appendChild(probabilityItem);
+                        }
+                        
+                        // 显示特征重要性
+                        if (data.feature_importance) {
+                            const featureList = document.getElementById('feature-importance');
+                            featureList.innerHTML = '';
+                            
+                            for (const [feature, importance] of Object.entries(data.feature_importance)) {
+                                const featureItem = document.createElement('div');
+                                featureItem.className = 'feature-item';
+                                
+                                const featureName = document.createElement('div');
+                                featureName.className = 'feature-name';
+                                featureName.textContent = feature;
+                                
+                                const featureValue = document.createElement('div');
+                                featureValue.className = 'feature-value';
+                                featureValue.textContent = `${(importance * 100).toFixed(1)}%`;
+                                
+                                featureItem.appendChild(featureName);
+                                featureItem.appendChild(featureValue);
+                                featureList.appendChild(featureItem);
+                            }
+                        }
+                        
+                        resultDiv.style.display = 'block';
+                        resultDiv.scrollIntoView({ behavior: 'smooth' });
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('error').innerHTML = `
+                        <i class="fas fa-exclamation-circle"></i>
+                        请求失败: ${error.message}
+                    `;
+                    document.getElementById('error').style.display = 'block';
+                    document.getElementById('result').style.display = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

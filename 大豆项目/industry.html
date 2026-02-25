@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大豆产业深度解析</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* 基础样式 */
+        body {
+            font-family: "微软雅黑", sans-serif;
+            line-height: 1.8;
+            background: #f8fafc;
+        }
+        
+        /* 新增容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 优化分类标题 */
+        .category-title {
+            max-width: 400px;
+            background: linear-gradient(145deg, #166534, #1e7c3e);
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-title::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            z-index: 1;
+        }
+
+        /* 增强产品卡片 */
+        .product-card {
+            border-left: 4px solid #22c55e;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.1);
+            border: 10px solid #841c1c;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.1);
+        }
+
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(34, 197, 94, 0.05),
+                transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+            right: -100%;
+        }
+
+        /* 品牌特色样式增强 */
+        .brand-highlight {
+            background: #dcfce7;
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #166534;
+        }
+
+        /* 新增品牌卡片样式 */
+        .brand-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.1);
+            border-left: 4px solid #1e40af;
+            position: relative;
+        }
+
+        .brand-card ul {
+            padding-left: 30px;
+        }
+
+        .brand-card li {
+            margin: 12px 0;
+            position: relative;
+        }
+
+        .brand-card li::before {
+            content: "✓";
+            color: #22c55e;
+            font-weight: bold;
+            position: absolute;
+            left: -25px;
+        }
+
+        /* 认证标识样式 */
+        .cert-badge {
+            background: #166534;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        /* 返回按钮样式 */
+        .return-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 食用大豆类 -->
+        <section>
+            <h2 class="category-title">食用大豆类</h2>
+            
+            <article class="product-card">
+                <h3>东北农家自种黄豆</h3>
+                <p>颗粒饱满，色泽金黄，<span class="data-emphasis">蛋白含量45%+</span>，适合豆浆/豆腐制作。</p>
+                <span class="brand-highlight">核心卖点：</span>
+                <p>绿色天然无污染，<span class="data-emphasis">年销量超2000吨</span>。</p>
+            </article>
+
+            <article class="product-card">
+                <h3>芽豆 690</h3>
+                <p><span class="data-emphasis">发芽率98%+</span>，8层塔选工艺，豆芽粗壮鲜嫩。</p>
+                <span class="brand-highlight">市场优势：</span>
+                <p>餐饮行业首选，<span class="data-emphasis">年供应量500吨</span>。</p>
+            </article>
+        </section>
+
+        <!-- 加工制品类 -->
+        <section>
+            <h2 class="category-title">大豆加工制品</h2>
+            
+            <article class="product-card">
+                <h3>冬梅豆粉</h3>
+                <p>脱皮脱渣技术，<span class="data-emphasis">保留98%营养成分。</span></p>
+                    <span class="brand-highlight">技术亮点：</span>
+                    <p>三脱工艺（脱皮/脱渣/脱腥）。</p>
+                </p>
+            </article>
+
+            <article class="product-card">
+                <h3>九三非转基因大豆油</h3>
+                <p>不饱和脂肪酸含量92%+，年产量10万吨。</p>
+                <span class="brand-highlight">认证：</span>
+                <p>国家绿色食品认证。</p>
+            </article>
+        </section>
+
+        <!-- 品牌专区 -->
+        <section>
+            <h2 class="category-title">东北大豆品牌</h2>
+            
+            <article class="brand-card">
+                <a href="https://baike.baidu.com/item/%E4%B9%9D%E4%B8%89%E5%A4%A7%E8%B1%86/23122377">
+                    <h3>九三大豆 <span class="cert-badge">国家地理标志</span></h3>
+                </a>
+                
+                <ul>
+                    <li>品牌价值：60.44亿元（2023）</li>
+                    <li>核心指标：异黄酮+18%、卵磷脂+22%</li>
+                    <li>年产量：占全国优质大豆15%份额</li>
+                </ul>
+            </article>
+
+            <article class="brand-card">
+                <a href="https://baike.baidu.com/item/%E9%BB%91%E6%B2%B323/10265797?fromModule=search-result_lemma"><h3>黑河大豆 <span class="cert-badge">生态原产地</span></h3></a>
+                <ul>
+                    <li>种植面积：全国地级市第一</li>
+                    <li>品种优势："黑河43"推广超1亿亩</li>
+                    <li>蛋白含量：稳定在39.7%±0.5</li>
+                </ul>
+            </article>
+            <article class="brand-card">
+                <a href="https://baike.baidu.com/item/%E6%B5%B7%E4%BC%A6%E5%A4%A7%E8%B1%86?fromModule=lemma_search-box"><h3>海伦大豆 <span class="cert-badge"</span>富硒食品</h3></a>
+                <ul>
+                    <li>品种优势：大豆平均硒含量 66 微克 / 公斤，含硒率达 100%</li>
+                    <li>特色品质：海伦大豆色泽金黄明亮、粒大饱满，以高蛋白、高油脂等特色品质</li>
+                    <li>品牌价值：成为中国豆制品加工企业竞相争抢的优质加工原料供应地</li>
+                </ul>
+            </article>
+            <article class="brand-card">
+                <a href="https://baike.baidu.com/item/%E5%85%8B%E5%B1%B1%E5%A4%A7%E8%B1%86?fromModule=lemma_search-box"><h3>克山大豆 <span class="cert-badge">全国绿色食品原料（大豆）标准化生产基地</span></h3></a>
+                <ul>
+                    <li>产品历史：2010 年克山大豆被认证为中国农产品地理标志</li>
+                    <li>核心优势：地处世界三大黑土带之一，黑土耕层厚，有机质含量高</li>
+        </section>
+
+        <!-- 返回按钮 -->
+        <a href="index.html" class="return-btn">
+            <i class="fas fa-arrow-left"></i>返回首页
+        </a>
+    </div>
+</body>
+</html>
+
+<style>
+    /* 添加背景纹理 */
+    body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            repeating-linear-gradient(45deg, 
+                rgba(34, 197, 94, 0.03) 0px, 
+                rgba(34, 197, 94, 0.03) 20px,
+                transparent 20px,
+                transparent 40px),
+            repeating-linear-gradient(-45deg, 
+                rgba(30, 64, 175, 0.03) 0px, 
+                rgba(30, 64, 175, 0.03) 20px,
+                transparent 20px,
+                transparent 40px);
+        z-index: -2;
+    }
+
+    /* 增强分类标题 */
+    .category-title {
+        background: linear-gradient(145deg, #14582d, #1a6e39);
+        text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+        transform: perspective(100px) rotateX(2deg);
+        padding-right: 50px;
+        position: relative; 
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .category-title::before {
+        content: "\f787";
+        font-family: "Font Awesome 5 Free";
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.5em;
+        opacity: 0.8;
+    }
+
+    /* 产品卡片色彩分层 */
+    .product-card {
+        background: linear-gradient(to right, #fff 95%, #f0fdf4);
+        border: 1px solid #dcfce7;
+        box-shadow: 8px 8px 20px rgba(22, 101, 52, 0.1),
+                    inset 2px 2px 4px rgba(255,255,255,0.8);
+    }
+
+    /* 添加数据徽章 */
+    .data-badge {
+        background: linear-gradient(45deg, #22c55e, #16a34a);
+        color: white;
+        padding: 6px 15px;
+        border-radius: 15px;
+        display: inline-block;
+        margin: 10px 0;
+        box-shadow: 0 3px 8px rgba(22, 101, 52, 0.2);
+    }
+
+    /* 品牌卡片立体效果 */
+    .brand-card {
+        background: linear-gradient(145deg, #f8fafc, #ffffff);
+        border-left: 6px solid #1e40af;
+        transform: perspective(100px) rotateY(0.5deg);
+        box-shadow: 12px 12px 30px rgba(30, 64, 175, 0.1);
+    }
+</style>
+
+<!-- 在现有产品卡片中添加数据徽章 -->
+
+
+<style>
+    /* 文字基础美化 */
+    h3 {
+        font-size: 1.6rem;
+        color: #1e3a2d;
+        margin: 1.2rem 0;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #22c55e;
+        display: inline-block;
+    }
+
+    p {
+        color: #475569;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin: 1rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+    }
+
+    p::before {
+        content: "•";
+        color: #16a34a;
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    /* 数据强调样式 */
+    .data-emphasis {
+        color: #166534;
+        font-weight: 600;
+        background: linear-gradient(transparent 60%, #dcfce7 60%);
+        padding: 0 0.3em;
+    }
+
+    /* 品牌描述优化 */
+    .brand-card li {
+        color: #334155;
+        font-size: 1.05rem;
+        padding-left: 1.8rem;
+    }
+
+    .brand-card li::before {
+        content: "▹";
+        color: #22c55e;
+        left: -1.8rem;
+        font-size: 1.2rem;
+    }
+</style>
+
+<!-- 在现有内容中应用新样式 -->

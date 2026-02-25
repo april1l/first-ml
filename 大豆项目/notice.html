@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大豆产地溯源系统 - 通知公告</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="register.html" class="nav-register-btn">
+                    <i class="fas fa-user-plus"></i> 注册新用户
+                </a>
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    大豆产地溯源系统
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="news.html"><i class="fas fa-newspaper"></i> 新闻资讯</a></li>
+                <li><a href="trace.html"><i class="fas fa-map-marker-alt"></i> 产地溯源</a></li>
+                <li><a href="policy.html"><i class="fas fa-gavel"></i> 政策法规</a></li>
+                <li><a href="notice.html" class="active"><i class="fas fa-bullhorn"></i> 通知公告</a></li>
+                <li>
+                    <a href="javascript:void(0)" class="nav-logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> 退出登录
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div class="notice-container">
+        <div class="notice-header">
+            <h1><i class="fas fa-bullhorn"></i> 最新公告</h1>
+            <div class="notice-filter">
+                <button class="filter-btn active">全部</button>
+                <button class="filter-btn">系统通知</button>
+                <button class="filter-btn">维护公告</button>
+                <button class="filter-btn">功能升级</button>
+            </div>
+        </div>
+
+        <!-- 新增时间线样式 -->
+        <div class="notice-timeline">
+            <!-- 系统通知 -->
+            <div class="notice-item system-notice">
+                <div class="notice-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="notice-content">
+                    <h2 class="notice-title">系统维护通知 <span class="badge new">NEW</span></h2>
+                    <div class="notice-meta">
+                        <span class="notice-category"><i class="fas fa-tag"></i> 系统维护</span>
+                        <span class="notice-date"><i class="fas fa-clock"></i> xxxx-xx-xx xx:xx-xx:xx</span>
+                    </div>
+                    <div class="notice-body">
+                        <p>为提升系统性能，我们将于<strong>xxxx年xx月xx日xx:xx至xx:xx</strong>进行系统维护，届时可能出现短暂服务中断。</p>
+                        <div class="notice-attachment">
+                            <i class="fas fa-paperclip"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 原有通知升级 -->
+            <!-- 安全公告模板 -->
+            <div class="notice-item security-notice">
+                <div class="notice-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="notice-content">
+                    <h2 class="notice-title">安全升级公告 <span class="badge new">NEW</span></h2>
+                    <div class="notice-meta">
+                        <span class="notice-category"><i class="fas fa-tag"></i> 系统安全</span>
+                        <span class="notice-date"><i class="fas fa-clock"></i> xxxx-xx-xx</span>
+                    </div>
+                    <div class="notice-body">
+                        <h3>升级内容 <i class="fas fa-lock"></i></h3>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-fingerprint"></i> 升级内容(新增双重身份验证机制)</li>
+                            <li><i class="fas fa-database"></i> 升级内容(数据库加密策略升级)</li>
+                            <li><i class="fas fa-clock"></i> 升级内容(登录会话有效期调整为xx小时)</li>
+                        </ul>
+                        <div class="notice-attachment">
+                            <i class="fas fa-paperclip"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据维护模板 -->
+            <div class="notice-item data-notice">
+                <div class="notice-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="notice-content">
+                    <h2 class="notice-title">数据归档通知</h2>
+                    <div class="notice-meta">
+                        <span class="notice-category"><i class="fas fa-tag"></i> 数据维护</span>
+                        <span class="notice-date"><i class="fas fa-clock"></i> xxxx-xx-xx xx:xx-xx:xx</span>
+                    </div>
+                    <div class="notice-body">
+                        <p>为优化系统性能，我们将于<strong>xxxx年x月xx日x点至x点</strong>进行历史数据归档操作。</p>
+                        <div class="notice-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            期间统计报表功能将暂停服务
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用户协议模板 -->
+            <div class="notice-item agreement-notice">
+                <div class="notice-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="notice-content">
+                    <h2 class="notice-title">用户协议更新（Vx.x）</h2>
+                    <div class="notice-meta">
+                        <span class="notice-category"><i class="fas fa-tag"></i> 政策更新</span>
+                        <span class="notice-date"><i class="fas fa-clock"></i> xxxx-xx-xx</span>
+                    </div>
+                    <div class="notice-body">
+                        <h3>主要变更 <i class="fas fa-balance-scale"></i></h3>
+                        <ol class="agreement-changes">
+                            <li>主要变更</li>
+                            <li>主要变更</li>
+                            <li>主要变更</li>
+                        </ol>
+                        <!-- <div class="notice-actions">
+                            <a href="#" class="btn btn-primary">查看完整协议</a>
+                            <a href="#" class="btn btn-outline">变更记录</a>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <div class="notice-item update-notice">
+                <div class="notice-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="notice-content">
+                    <h2 class="notice-title">版本更新公告</h2>
+                    <div class="notice-meta">
+                        <span class="notice-category"><i class="fas fa-tag"></i> 功能升级</span>
+                        <span class="notice-date"><i class="fas fa-clock"></i> xxxx-xx-xx</span>
+                    </div>
+                    <div class="notice-body">
+                        <h3>更新亮点 <i class="fas fa-star"></i></h3>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-bolt"></i> 更新亮点</li>
+                            <li><i class="fas fa-chart-line"></i> 更新亮点</li>
+                            <li><i class="fas fa-shield-alt"></i> 更新亮点</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <style>
+    /* 新增样式 */
+    .notice-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .notice-timeline {
+        position: relative;
+        padding-left: 60px;
+        border-left: 2px solid #e9ecef;
+        margin-left: 30px;
+    }
+
+    .notice-item {
+        position: relative;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .notice-item:hover {
+        transform: translateX(10px);
+    }
+
+    .notice-icon {
+        position: absolute;
+        left: -75px;
+        top: 20px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .system-notice .notice-icon {
+        background: #ffe066;
+        color: #cc9a00;
+    }
+
+    .update-notice .notice-icon {
+        background: #74c0fc;
+        color: #1864ab;
+    }
+    </style>
+
+    <script>
+    // 新增交互功能
+    document.querySelectorAll('.notice-title').forEach(title => {
+        title.addEventListener('click', function() {
+            const body = this.nextElementSibling.nextElementSibling;
+            body.style.display = body.style.display === 'none' ? 'block' : 'none';
+            this.querySelector('.badge').classList.remove('new');
+        });
+    });
+
+    // 过滤功能
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelector('.filter-btn.active').classList.remove('active');
+            this.classList.add('active');
+            const category = this.textContent;
+            // 添加过滤逻辑...
+        });
+    });
+    </script>
+    <script>
+        function logout() {
+            // 这里可以添加退出登录的逻辑
+            alert('您已退出登录');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

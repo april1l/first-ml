@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>管理后台</title>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    大豆产地溯源系统
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="fas fa-bullhorn"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="admin.html" class="fas fa-newspaper"><i class="fas fa-newspaper"></i> 用户管理</a></li>
+                <li><a href="#" class="active"><i class="fas fa-user-shield"></i> 管理后台-新闻管理</a></li>
+                <!-- 其他导航项... -->
+            </ul>
+        </div>
+    </nav>
+    <div class="content">
+        <div class="content-header">
+            <h1>管理后台-新闻管理</h1>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>新闻名称</th>
+                    <th>新闻编号</th>
+                    <th>内容</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="new-list">
+                <!-- 用户数据通过JS加载 -->
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+<style>
+    /* 样式调整 */
+    .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .content {
+            padding: 20px;
+        }
+        .action-buttons button {
+            padding: 6px 12px;
+            margin: 0 3px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+
+        body {
+        background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%);
+        min-height: 100vh;
+    }
+
+    .content {
+        padding: 50px;
+        background: rgba(255,255,255,0.95);
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(30, 64, 175, 0.1);
+        margin: 20px;
+        backdrop-filter: blur(10px);
+    }
+
+    .content-header h1 {
+        font-size: 2.2rem;
+        color: #1a472c;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #22c55e;
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .content-header h1::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 120px;
+        height: 3px;
+        background: #16a34a;
+    }
+
+    .data-table {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .data-table th {
+        background: linear-gradient(145deg, #166534, #1a6e39);
+        color: white;
+        padding: 16px;
+        font-size: 1.1rem;
+        border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .data-table td {
+        padding: 14px;
+        border-bottom: 1px solid #e2e8f0;
+        background: white;
+        transition: background 0.3s ease;
+    }
+
+    .data-table tr:hover td {
+        background: #f0fdf4;
+    }
+
+    .action-buttons .advanced-button {
+        background: linear-gradient(45deg, #ef4444, #dc2626);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+    }
+
+    .action-buttons .advanced-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    /* 响应式优化 */
+    @media (max-width: 768px) {
+        .content {
+            margin: 10px;
+            padding: 20px;
+        }
+        
+        .data-table th {
+            font-size: 1rem;
+            padding: 12px;
+        }
+        
+        .data-table td {
+            padding: 12px;
+        }
+    }
+</style>
+<script>
+    // 模拟用户数据
+    // 修改fetch请求地址和响应处理
+    function load_news() {
+        fetch('/api/new_admin/')  // 添加末尾斜杠
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP错误! 状态码: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                const tbody = document.getElementById('new-list');
+                tbody.innerHTML = data.map(newsItem => `
+                    <tr>
+                        <td>${newsItem.title}</td>
+                        <td>${newsItem.newid}</td>
+                        <td>${newsItem.content}</td>
+                        <td class="action-buttons">
+                            <button onclick="delete_news('${newsItem.newid}')" 
+                                    class="advanced-button"
+                                    title="永久删除此新闻">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>删除</span>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('数据加载失败: ' + error.message);
+            });
+    }
+
+
+    function delete_news(newid) {
+        if (confirm(`确定要永久删除新闻 ${newid} 吗？此操作不可撤销！`)) {
+            fetch(`/api/new_admin/news/${newid}`, { 
+                method: 'DELETE' 
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('新闻删除成功');
+                    loadUsers();  // 刷新列表
+                } else {
+                    response.json().then(data => alert(data.message));
+                }
+            })
+            .catch(error => alert('删除失败: ' + error));
+        }
+    }
+    load_news();
+</script>
